@@ -3301,6 +3301,13 @@ int ctx_connect(struct pingpong_context *ctx,
 				fprintf(stderr, "Failed to modify QP to RTS\n");
 				return FAILURE;
 			}
+			if (user_param->use_roce_udp_sport && (user_param->verb == WRITE && user_param->tst == BW &&
+			    user_param->link_type != IBV_LINK_LAYER_INFINIBAND)) {
+				int rc_udp = mlx5dv_modify_qp_udp_sport(ctx->qp[i], user_param->roce_udp_sport);
+				if (rc_udp) {
+					fprintf(stderr, "Failed to modify UDP source port: %s\n", strerror(rc_udp));
+				}
+			}
 		}
 
 		if (((user_param->connection_type == UD || user_param->connection_type == DC || user_param->connection_type == SRD) &&

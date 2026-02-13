@@ -2658,6 +2658,8 @@ int parser(struct perftest_parameters *user_param,char *argv[], int argc)
 	static int use_ooo_flag = 0;
 	static int vlan_en = 0;
 	static int vlan_pcp_flag = 0;
+	static int roce_udp_sport_flag = 0;
+
 	static int recv_post_list_flag = 0;
 	static int payload_flag = 0;
 	static int use_write_with_imm_flag = 0;
@@ -2889,6 +2891,7 @@ int parser(struct perftest_parameters *user_param,char *argv[], int argc)
 			#ifdef HAVE_SIG_OFFLOAD
 			{.name = "sig_offload", .has_arg = 0, .flag = &sig_offload_flag, .val = 1 },
 			#endif
+			{ .name = "roce-udp-sport", .has_arg = 1, .flag = &roce_udp_sport_flag, .val = 1 },
 			{0}
 		};
 		if (!duplicates_checker) {
@@ -3184,6 +3187,11 @@ int parser(struct perftest_parameters *user_param,char *argv[], int argc)
 					congest_type_flag = 0;
 				}
 				#endif
+				if (roce_udp_sport_flag) {
+					CHECK_VALUE_IN_RANGE(user_param->roce_udp_sport,uint16_t,1,65535,"roce-udp-sport",not_int_ptr);
+					user_param->use_roce_udp_sport = 1;
+					roce_udp_sport_flag = 0;
+				}
 				if (pkey_flag) {
 					CHECK_VALUE(user_param->pkey_index,int,"Pkey index",not_int_ptr);
 					pkey_flag = 0;

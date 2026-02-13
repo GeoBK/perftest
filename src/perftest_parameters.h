@@ -687,6 +687,8 @@ struct perftest_parameters {
 	int				processing_hints;
 	int				dynamic_cqe_poll;
 	int				sig_offload;
+	int				use_roce_udp_sport;
+    uint16_t		roce_udp_sport;
 };
 
 struct report_options {
